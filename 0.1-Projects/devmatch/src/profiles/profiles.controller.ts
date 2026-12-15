@@ -1,4 +1,4 @@
-import { Controller, Get,Query, Param, Post, Body, Put} from '@nestjs/common';
+import { Controller, Get,Query, Param, Post, Body, Put, Delete, HttpCode, HttpStatus} from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 
@@ -36,5 +36,8 @@ export class ProfilesController {
         }
     }
     
+    @Delete(':id')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    remove (@Param('id') id: string){}
 
 }
