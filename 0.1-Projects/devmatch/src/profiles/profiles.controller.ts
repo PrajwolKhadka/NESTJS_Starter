@@ -1,5 +1,6 @@
-import { Controller, Get,Query, Param, Post, Body} from '@nestjs/common';
+import { Controller, Get,Query, Param, Post, Body, Put} from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
+import { UpdateProfileDto } from './dto/update-profile.dto.js';
 
 @Controller('profiles') //decorator- takes the function and do some extra behavior
 export class ProfilesController {
@@ -24,6 +25,16 @@ export class ProfilesController {
         };
     }
 
+    @Put(':id')
+    update(
+        @Param('id') id: string,
+        @Body() updateProfileDto: UpdateProfileDto
+    ){
+        return {
+            id,
+            ...updateProfileDto
+        }
+    }
     
 
 }
